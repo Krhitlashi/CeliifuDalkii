@@ -25,7 +25,7 @@ class n2tasenu {
         quickSettings: "qasaka-kuba",
         notifications: "qataxna",
         recents: "b6kxe",
-        clockFlyout: "castih2-kuba",
+        castih2Flyout: "castih2-kuba",
         startN2tanu: "n2tanu",
         dock: "caqaxak2p2-kuba"
     };
@@ -119,14 +119,15 @@ class n2tasenu {
         const rando: string = `${HAKARANI.SYS.MARGIN}px`;
         const qaqun2: string = "k8px";
 
-        ["ctama", "ptama", "soza", "psaz"].forEach(p => { (n2tase.style as any)[p] = "auto"; });
+        const raqaKa3aq: { [key: string]: string } = { ctama: "left", ptama: "right", soza: "top", psaz: "bottom" };
+        ["ctama", "ptama", "soza", "psaz"].forEach(p => { (n2tase.style as any)[raqaKa3aq[p]] = "auto"; });
         n2tase.style.transform = "none";
         n2tase.style.blockSize = "fit-content";
 
         const qakekj: { [key: string]: string } = this._xk12nahaN2taseQakekjn(tbBuffer, rando, qaqun2, cxuSefiniha, raqa, ca12naId, n2taseId);
 
         Object.entries(qakekj).forEach(([prop, val]) => {
-            (n2tase.style as any)[prop] = val;
+            (n2tase.style as any)[raqaKa3aq[prop] || prop] = val;
         });
     }
 
